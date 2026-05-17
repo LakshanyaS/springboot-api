@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-
+import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/students")
 public class StudentController {
@@ -39,5 +39,36 @@ public class StudentController {
     public ResponseEntity<List<Student>> getAllStudents() {
         List<Student> students = studentService.getAllStudents();
         return new ResponseEntity<>(students, HttpStatus.OK);
+    }
+    
+    @GetMapping("/{id}")
+    public Student getById(@PathVariable Long id) {
+        return studentService.getById(id);
+    }
+
+    @GetMapping("/search")
+    public List<Student> getByDept(
+            @RequestParam String department) {
+        return studentService.getByDepartment(department);
+    }
+    
+    @PutMapping("/{id}")
+    public Student update(@PathVariable Long id,
+            @RequestBody Student request) {
+        return studentService.updateStudent(id, request);
+    }
+    
+    @DeleteMapping("/{id}")
+    public String deleteById(@PathVariable Long id) {
+        studentService.deleteById(id);
+        return "Deleted Student ID: " + id;
+    }
+
+    // NEW — DELETE by Name
+    @DeleteMapping
+    public List<Student> deleteByName(
+            @RequestParam String name) {
+        studentService.deleteByName(name);
+        return studentService.getAllStudents();
     }
 }
